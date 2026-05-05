@@ -11,6 +11,9 @@
 #include <QLabel>
 #include <QSpinBox>
 #include <QTimer>
+#include <QScrollArea>
+#include <QGuiApplication>
+#include <QScreen>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -42,6 +45,196 @@ MainWindow::MainWindow(QWidget *parent)
     m_selfTestTimer->setInterval(1000);
     m_selfTestTimer->setTimerType(Qt::CoarseTimer);
     connect(m_selfTestTimer, &QTimer::timeout, this, &MainWindow::sendSelfTestOnce);
+
+    // === 应用与登录界面一致的配色主题 ===
+    // 主色：#1e88e5（科技蓝）；背景：#f3f4f6；卡片：#ffffff；文字：#1f2937 / #374151
+    setStyleSheet(R"(
+        /* ===== 全局背景 ===== */
+        QMainWindow, QWidget#centralwidget {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+            font-size: 12px;
+        }
+
+        /* ===== 分组框（卡片化，紧凑版） ===== */
+        QGroupBox {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-top: 12px;
+            padding: 4px 4px 4px 4px;
+            font-weight: bold;
+            color: #1e88e5;
+        }
+        QGroupBox::title {
+            subcontrol-origin: margin;
+            subcontrol-position: top left;
+            left: 10px;
+            padding: 1px 6px;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            color: #1e88e5;
+        }
+
+        /* ===== 按钮（紧凑版） ===== */
+        QPushButton {
+            background-color: #1e88e5;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 3px 10px;
+            font-weight: bold;
+            min-height: 18px;
+            min-width: 64px;
+        }
+        QPushButton:hover    { background-color: #1976d2; }
+        QPushButton:pressed  { background-color: #1565c0; }
+        QPushButton:disabled { background-color: #cbd5e1; color: #f9fafb; }
+
+        /* ===== 文本输入（紧凑版） ===== */
+        QLineEdit {
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            padding: 2px 6px;
+            background-color: #ffffff;
+            color: #1f2937;
+            selection-background-color: #1e88e5;
+            selection-color: #ffffff;
+            min-height: 18px;
+        }
+        QLineEdit:focus    { border: 1px solid #1e88e5; }
+        QLineEdit:disabled { background-color: #f3f4f6; color: #9ca3af; }
+
+        /* ===== 数值输入（紧凑版） ===== */
+        QSpinBox {
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            padding: 1px 2px 1px 6px;
+            background-color: #ffffff;
+            color: #1f2937;
+            selection-background-color: #1e88e5;
+            selection-color: #ffffff;
+            min-height: 18px;
+        }
+        QSpinBox:focus    { border: 1px solid #1e88e5; }
+        QSpinBox:disabled { background-color: #f3f4f6; color: #9ca3af; }
+
+        /* ===== 下拉框（紧凑版） ===== */
+        QComboBox {
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            padding: 2px 6px;
+            background-color: #ffffff;
+            color: #1f2937;
+            min-height: 18px;
+        }
+        QComboBox:focus    { border: 1px solid #1e88e5; }
+        QComboBox:disabled { background-color: #f3f4f6; color: #9ca3af; }
+        QComboBox::drop-down {
+            border: none;
+            width: 18px;
+        }
+        QComboBox QAbstractItemView {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background-color: #ffffff;
+            selection-background-color: #1e88e5;
+            selection-color: #ffffff;
+            outline: 0;
+        }
+
+        /* ===== 复选框（紧凑版） ===== */
+        QCheckBox {
+            color: #374151;
+            spacing: 4px;
+        }
+        QCheckBox:disabled { color: #9ca3af; }
+
+        /* ===== 普通标签 ===== */
+        QLabel {
+            color: #374151;
+            background: transparent;
+        }
+
+        /* ===== 状态标签：底部信息条 ===== */
+        QLabel#statusLabel {
+            color: #1f2937;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 5px;
+            padding: 3px 8px;
+            font-weight: bold;
+        }
+        QLabel#bindStatusLabel {
+            color: #1e88e5;
+            font-weight: bold;
+            padding: 1px 4px;
+        }
+
+        /* ===== 滚动条（如有） ===== */
+        QScrollBar:vertical {
+            background: transparent;
+            width: 10px;
+            margin: 0;
+        }
+        QScrollBar::handle:vertical {
+            background: #cbd5e1;
+            border-radius: 5px;
+            min-height: 24px;
+        }
+        QScrollBar::handle:vertical:hover { background: #94a3b8; }
+        QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+        QScrollBar:horizontal {
+            background: transparent;
+            height: 10px;
+            margin: 0;
+        }
+        QScrollBar::handle:horizontal {
+            background: #cbd5e1;
+            border-radius: 5px;
+            min-width: 24px;
+        }
+        QScrollBar::handle:horizontal:hover { background: #94a3b8; }
+        QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+    )");
+
+    // === 压缩所有 layout 的间距，让内容尽量在一屏内显示 ===
+    const QList<QLayout*> allLayouts = findChildren<QLayout*>();
+    for (QLayout *l : allLayouts) {
+        l->setSpacing(4);
+        int lm, tm, rm, bm;
+        l->getContentsMargins(&lm, &tm, &rm, &bm);
+        // 仅在原边距过大时收紧，避免破坏特殊设计
+        l->setContentsMargins(qMin(lm, 6), qMin(tm, 6),
+                              qMin(rm, 6), qMin(bm, 6));
+    }
+
+    // === 把整个内容包进可滚动区域：屏幕较小时也能完整查看底部 ===
+    if (QWidget *origCentral = takeCentralWidget()) {
+        auto *scrollArea = new QScrollArea(this);
+        scrollArea->setWidget(origCentral);
+        scrollArea->setWidgetResizable(true);
+        scrollArea->setFrameShape(QFrame::NoFrame);
+        scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+        scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+        // 让滚动区域背景与主窗口一致
+        scrollArea->setStyleSheet("QScrollArea, QScrollArea > QWidget > QWidget { background-color: #f3f4f6; }");
+        setCentralWidget(scrollArea);
+    }
+
+    // === 设置合适的默认大小并居中显示（不超过屏幕可用区域） ===
+    if (QScreen *screen = QGuiApplication::primaryScreen()) {
+        const QRect avail = screen->availableGeometry();
+        const int targetW = qMin(1000, avail.width()  - 60);
+        const int targetH = qMin(900,  avail.height() - 60);
+        resize(targetW, targetH);
+        move(avail.center().x() - targetW / 2,
+             avail.center().y() - targetH / 2);
+    } else {
+        resize(1000, 900);
+    }
 }
 
 MainWindow::~MainWindow()
@@ -321,8 +514,8 @@ void MainWindow::onSelfTestStatusReceived(quint16 trOkMask)
         if (!label)
             return;
         label->setText(QStringLiteral("TR%1: %2").arg(trIndex1Based).arg(ok ? QStringLiteral("OK") : QStringLiteral("FAIL")));
-        label->setStyleSheet(ok ? QStringLiteral("QLabel { color: #11823b; font-weight: 600; }")
-                                : QStringLiteral("QLabel { color: #b42318; font-weight: 600; }"));
+        label->setStyleSheet(ok ? QStringLiteral("QLabel { color: #16a34a; font-weight: bold; }")
+                                : QStringLiteral("QLabel { color: #ef4444; font-weight: bold; }"));
     };
 
     for (int i = 1; i <= 16; ++i) {

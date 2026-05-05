@@ -17,6 +17,7 @@ add_executable(SubArrayTool
     mywidget.cpp
     serialworker.cpp
     serialworkerimpl.cpp
+    logindialog.cpp
     mainwindow.ui
     mywidget.ui
 )

@@ -6,125 +6,384 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>949</width>
-    <height>815</height>
+    <width>934</width>
+    <height>797</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Subarray Debug Tool V001</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QGridLayout" name="gridLayout">
-    <item row="0" column="0">
-     <widget class="QGroupBox" name="freqGroupBox">
+   <layout class="QGridLayout" name="gridLayout" rowstretch="1,2,2,1,1" columnstretch="1,1">
+    <item row="0" column="1">
+     <widget class="QGroupBox" name="trPowerGroupBox">
       <property name="title">
-       <string>Work Frequency (01H)</string>
+       <string>TR Power (05H)</string>
       </property>
-      <layout class="QGridLayout" name="freqGridLayout">
-       <item row="3" column="2">
-        <widget class="QPushButton" name="sendButton">
+      <layout class="QVBoxLayout" name="trPowerVBox">
+       <item>
+        <layout class="QHBoxLayout" name="trPowerRow1">
+         <item>
+          <widget class="QCheckBox" name="trPowerOnCheck">
+           <property name="text">
+            <string>TR ON (D64=1)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="trPowerRow1Spacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sendTrPowerButton">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Send TR Power</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QFormLayout" name="trPowerForm">
+         <item row="0" column="0">
+          <widget class="QLabel" name="trRxCounterLabel">
+           <property name="text">
+            <string>RX counter (D0~D31)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="trRxCounterEdit">
+           <property name="text">
+            <string>1</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="trTxCounterLabel">
+           <property name="text">
+            <string>TX counter (D32~D63)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="trTxCounterEdit">
+           <property name="text">
+            <string>1</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="4" column="1">
+     <widget class="QLabel" name="statusLabel">
+      <property name="text">
+       <string>status</string>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+    <item row="2" column="0">
+     <widget class="QGroupBox" name="attGroupBox">
+      <property name="title">
+       <string>Attenuation (04H)</string>
+      </property>
+      <layout class="QVBoxLayout" name="attVBox">
+       <item>
+        <layout class="QHBoxLayout" name="attTopRow">
+         <item>
+          <spacer name="attTopSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sendAttenuationButton">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Send Attenuation</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QGridLayout" name="attGrid">
+         <item row="0" column="0">
+          <widget class="QLabel" name="attTr1Label">
+           <property name="text">
+            <string>TR1 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QSpinBox" name="attTr1Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="attTr2Label">
+           <property name="text">
+            <string>TR2 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="3">
+          <widget class="QSpinBox" name="attTr2Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="4">
+          <widget class="QLabel" name="attTr3Label">
+           <property name="text">
+            <string>TR3 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="5">
+          <widget class="QSpinBox" name="attTr3Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="attTr4Label">
+           <property name="text">
+            <string>TR4 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="attTr4Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QLabel" name="attTr5Label">
+           <property name="text">
+            <string>TR5 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="3">
+          <widget class="QSpinBox" name="attTr5Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="4">
+          <widget class="QLabel" name="attTr6Label">
+           <property name="text">
+            <string>TR6 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="5">
+          <widget class="QSpinBox" name="attTr6Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="attTr7Label">
+           <property name="text">
+            <string>TR7 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QSpinBox" name="attTr7Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="QLabel" name="attTr8Label">
+           <property name="text">
+            <string>TR8 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="3">
+          <widget class="QSpinBox" name="attTr8Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="4">
+          <widget class="QLabel" name="attTr9Label">
+           <property name="text">
+            <string>TR9 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="5">
+          <widget class="QSpinBox" name="attTr9Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="attTr10Label">
+           <property name="text">
+            <string>TR10 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QSpinBox" name="attTr10Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="QLabel" name="attTr11Label">
+           <property name="text">
+            <string>TR11 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="3">
+          <widget class="QSpinBox" name="attTr11Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="4">
+          <widget class="QLabel" name="attTr12Label">
+           <property name="text">
+            <string>TR12 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="5">
+          <widget class="QSpinBox" name="attTr12Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="attTr13Label">
+           <property name="text">
+            <string>TR13 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QSpinBox" name="attTr13Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="2">
+          <widget class="QLabel" name="attTr14Label">
+           <property name="text">
+            <string>TR14 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="3">
+          <widget class="QSpinBox" name="attTr14Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="4">
+          <widget class="QLabel" name="attTr15Label">
+           <property name="text">
+            <string>TR15 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="5">
+          <widget class="QSpinBox" name="attTr15Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="attTr16Label">
+           <property name="text">
+            <string>TR16 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QSpinBox" name="attTr16Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="3" column="0">
+     <widget class="QGroupBox" name="selfTestGroupBox">
+      <property name="title">
+       <string>Self Test (07H)</string>
+      </property>
+      <layout class="QVBoxLayout" name="selfTestVBox">
+       <item>
+        <widget class="QCheckBox" name="selfTestEnableCheck">
          <property name="enabled">
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>Send  Frequencies</string>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="1">
-        <widget class="QCheckBox" name="freqCheck11">
-         <property name="text">
-          <string>11: 10.00 GHz</string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="2">
-        <widget class="QCheckBox" name="freqCheck9">
-         <property name="text">
-          <string>9: 9.80 GHz</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="1">
-        <widget class="QCheckBox" name="freqCheck5">
-         <property name="text">
-          <string>5: 9.40 GHz</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="2">
-        <widget class="QCheckBox" name="freqCheck6">
-         <property name="text">
-          <string>6: 9.50 GHz</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="2">
-        <widget class="QCheckBox" name="freqCheck3">
-         <property name="text">
-          <string>3: 9.20 GHz</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="0">
-        <widget class="QCheckBox" name="freqCheck4">
-         <property name="text">
-          <string>4: 9.30 GHz</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="1">
-        <widget class="QCheckBox" name="freqCheck2">
-         <property name="text">
-          <string>2: 9.10 GHz</string>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="0">
-        <widget class="QCheckBox" name="freqCheck10">
-         <property name="text">
-          <string>10: 9.90 GHz</string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="1">
-        <widget class="QCheckBox" name="freqCheck8">
-         <property name="text">
-          <string>8: 9.70 GHz</string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="0">
-        <widget class="QCheckBox" name="freqCheck7">
-         <property name="text">
-          <string>7: 9.60 GHz</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="0">
-        <widget class="QCheckBox" name="freqCheck1">
-         <property name="text">
-          <string>1: 9.00 GHz</string>
+          <string>Enable self-test query (send every 1s)</string>
          </property>
         </widget>
        </item>
       </layout>
      </widget>
     </item>
-    <item row="11" column="0">
-     <spacer name="verticalSpacer">
-      <property name="orientation">
-       <enum>Qt::Vertical</enum>
-      </property>
-      <property name="sizeHint" stdset="0">
-       <size>
-        <width>20</width>
-        <height>40</height>
-       </size>
-      </property>
-     </spacer>
-    </item>
-    <item row="7" column="1">
+    <item row="3" column="1">
      <widget class="QGroupBox" name="selfTestStatusGroupBox">
       <property name="title">
        <string>TR Status (08H)</string>
@@ -245,26 +504,7 @@
       </layout>
      </widget>
     </item>
-    <item row="7" column="0">
-     <widget class="QGroupBox" name="selfTestGroupBox">
-      <property name="title">
-       <string>Self Test (07H)</string>
-      </property>
-      <layout class="QVBoxLayout" name="selfTestVBox">
-       <item>
-        <widget class="QCheckBox" name="selfTestEnableCheck">
-         <property name="enabled">
-          <bool>false</bool>
-         </property>
-         <property name="text">
-          <string>Enable self-test query (send every 1s)</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item row="8" column="0" colspan="2">
+    <item row="4" column="0">
      <widget class="QGroupBox" name="serialConfigGroupBox">
       <property name="title">
        <string>Serial Port Config</string>
@@ -728,651 +968,98 @@
       </layout>
      </widget>
     </item>
-    <item row="10" column="0" colspan="2">
-     <widget class="QLabel" name="statusLabel">
-      <property name="text">
-       <string>status</string>
-      </property>
-      <property name="wordWrap">
-       <bool>true</bool>
-      </property>
-     </widget>
-    </item>
-    <item row="0" column="1">
-     <widget class="QGroupBox" name="trPowerGroupBox">
+    <item row="0" column="0">
+     <widget class="QGroupBox" name="freqGroupBox">
       <property name="title">
-       <string>TR Power (05H)</string>
+       <string>Work Frequency (01H)</string>
       </property>
-      <layout class="QVBoxLayout" name="trPowerVBox">
-       <item>
-        <layout class="QHBoxLayout" name="trPowerRow1">
-         <item>
-          <widget class="QCheckBox" name="trPowerOnCheck">
-           <property name="text">
-            <string>TR ON (D64=1)</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="trPowerRow1Spacer">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>40</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QPushButton" name="sendTrPowerButton">
-           <property name="enabled">
-            <bool>false</bool>
-           </property>
-           <property name="text">
-            <string>Send TR Power</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
+      <layout class="QGridLayout" name="freqGridLayout">
+       <item row="3" column="2">
+        <widget class="QPushButton" name="sendButton">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>Send  Frequencies</string>
+         </property>
+        </widget>
        </item>
-       <item>
-        <layout class="QFormLayout" name="trPowerForm">
-         <item row="0" column="0">
-          <widget class="QLabel" name="trRxCounterLabel">
-           <property name="text">
-            <string>RX counter (D0~D31)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QLineEdit" name="trRxCounterEdit">
-           <property name="text">
-            <string>1</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="0">
-          <widget class="QLabel" name="trTxCounterLabel">
-           <property name="text">
-            <string>TX counter (D32~D63)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="1">
-          <widget class="QLineEdit" name="trTxCounterEdit">
-           <property name="text">
-            <string>1</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
+       <item row="3" column="1">
+        <widget class="QCheckBox" name="freqCheck11">
+         <property name="text">
+          <string>11: 10.00 GHz</string>
+         </property>
+        </widget>
        </item>
-      </layout>
-     </widget>
-    </item>
-    <item row="1" column="1">
-     <widget class="QGroupBox" name="txPhaseGroupBox">
-      <property name="title">
-       <string>TX Phase (03H)</string>
-      </property>
-      <layout class="QVBoxLayout" name="txPhaseVBox">
-       <item>
-        <layout class="QHBoxLayout" name="txPhaseTopRow">
-         <item>
-          <widget class="QLabel" name="txChannelLabel">
-           <property name="text">
-            <string>Channel (D112~D114)</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QComboBox" name="txChannelCombo">
-           <item>
-            <property name="text">
-             <string>0 - All</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>1</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>2</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>3</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>4</string>
-            </property>
-           </item>
-          </widget>
-         </item>
-         <item>
-          <spacer name="txPhaseTopSpacer">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>40</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QPushButton" name="sendTxPhaseButton">
-           <property name="enabled">
-            <bool>false</bool>
-           </property>
-           <property name="text">
-            <string>Send TX Phase</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
+       <item row="2" column="2">
+        <widget class="QCheckBox" name="freqCheck9">
+         <property name="text">
+          <string>9: 9.80 GHz</string>
+         </property>
+        </widget>
        </item>
-       <item>
-        <layout class="QGridLayout" name="txPhaseGrid">
-         <item row="0" column="0">
-          <widget class="QLabel" name="txTr1Label">
-           <property name="text">
-            <string>TR1 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QSpinBox" name="txTr1Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="2">
-          <widget class="QLabel" name="txTr2Label">
-           <property name="text">
-            <string>TR2 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="3">
-          <widget class="QSpinBox" name="txTr2Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="4">
-          <widget class="QLabel" name="txTr3Label">
-           <property name="text">
-            <string>TR3 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="5">
-          <widget class="QSpinBox" name="txTr3Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="0">
-          <widget class="QLabel" name="txTr4Label">
-           <property name="text">
-            <string>TR4 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="1">
-          <widget class="QSpinBox" name="txTr4Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="2">
-          <widget class="QLabel" name="txTr5Label">
-           <property name="text">
-            <string>TR5 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="3">
-          <widget class="QSpinBox" name="txTr5Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="4">
-          <widget class="QLabel" name="txTr6Label">
-           <property name="text">
-            <string>TR6 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="5">
-          <widget class="QSpinBox" name="txTr6Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="0">
-          <widget class="QLabel" name="txTr7Label">
-           <property name="text">
-            <string>TR7 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="1">
-          <widget class="QSpinBox" name="txTr7Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="2">
-          <widget class="QLabel" name="txTr8Label">
-           <property name="text">
-            <string>TR8 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="3">
-          <widget class="QSpinBox" name="txTr8Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="4">
-          <widget class="QLabel" name="txTr9Label">
-           <property name="text">
-            <string>TR9 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="5">
-          <widget class="QSpinBox" name="txTr9Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="0">
-          <widget class="QLabel" name="txTr10Label">
-           <property name="text">
-            <string>TR10 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="1">
-          <widget class="QSpinBox" name="txTr10Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="2">
-          <widget class="QLabel" name="txTr11Label">
-           <property name="text">
-            <string>TR11 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="3">
-          <widget class="QSpinBox" name="txTr11Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="4">
-          <widget class="QLabel" name="txTr12Label">
-           <property name="text">
-            <string>TR12 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="5">
-          <widget class="QSpinBox" name="txTr12Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="0">
-          <widget class="QLabel" name="txTr13Label">
-           <property name="text">
-            <string>TR13 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="1">
-          <widget class="QSpinBox" name="txTr13Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="2">
-          <widget class="QLabel" name="txTr14Label">
-           <property name="text">
-            <string>TR14 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="3">
-          <widget class="QSpinBox" name="txTr14Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="4">
-          <widget class="QLabel" name="txTr15Label">
-           <property name="text">
-            <string>TR15 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="5">
-          <widget class="QSpinBox" name="txTr15Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="5" column="0">
-          <widget class="QLabel" name="txTr16Label">
-           <property name="text">
-            <string>TR16 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="5" column="1">
-          <widget class="QSpinBox" name="txTr16Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-        </layout>
+       <item row="1" column="1">
+        <widget class="QCheckBox" name="freqCheck5">
+         <property name="text">
+          <string>5: 9.40 GHz</string>
+         </property>
+        </widget>
        </item>
-      </layout>
-     </widget>
-    </item>
-    <item row="2" column="0">
-     <widget class="QGroupBox" name="attGroupBox">
-      <property name="title">
-       <string>Attenuation (04H)</string>
-      </property>
-      <layout class="QVBoxLayout" name="attVBox">
-       <item>
-        <layout class="QHBoxLayout" name="attTopRow">
-         <item>
-          <spacer name="attTopSpacer">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>40</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QPushButton" name="sendAttenuationButton">
-           <property name="enabled">
-            <bool>false</bool>
-           </property>
-           <property name="text">
-            <string>Send Attenuation</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
+       <item row="1" column="2">
+        <widget class="QCheckBox" name="freqCheck6">
+         <property name="text">
+          <string>6: 9.50 GHz</string>
+         </property>
+        </widget>
        </item>
-       <item>
-        <layout class="QGridLayout" name="attGrid">
-         <item row="0" column="0">
-          <widget class="QLabel" name="attTr1Label">
-           <property name="text">
-            <string>TR1 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QSpinBox" name="attTr1Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="2">
-          <widget class="QLabel" name="attTr2Label">
-           <property name="text">
-            <string>TR2 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="3">
-          <widget class="QSpinBox" name="attTr2Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="4">
-          <widget class="QLabel" name="attTr3Label">
-           <property name="text">
-            <string>TR3 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="5">
-          <widget class="QSpinBox" name="attTr3Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="0">
-          <widget class="QLabel" name="attTr4Label">
-           <property name="text">
-            <string>TR4 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="1">
-          <widget class="QSpinBox" name="attTr4Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="2">
-          <widget class="QLabel" name="attTr5Label">
-           <property name="text">
-            <string>TR5 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="3">
-          <widget class="QSpinBox" name="attTr5Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="4">
-          <widget class="QLabel" name="attTr6Label">
-           <property name="text">
-            <string>TR6 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="5">
-          <widget class="QSpinBox" name="attTr6Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="0">
-          <widget class="QLabel" name="attTr7Label">
-           <property name="text">
-            <string>TR7 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="1">
-          <widget class="QSpinBox" name="attTr7Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="2">
-          <widget class="QLabel" name="attTr8Label">
-           <property name="text">
-            <string>TR8 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="3">
-          <widget class="QSpinBox" name="attTr8Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="4">
-          <widget class="QLabel" name="attTr9Label">
-           <property name="text">
-            <string>TR9 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="5">
-          <widget class="QSpinBox" name="attTr9Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="0">
-          <widget class="QLabel" name="attTr10Label">
-           <property name="text">
-            <string>TR10 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="1">
-          <widget class="QSpinBox" name="attTr10Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="2">
-          <widget class="QLabel" name="attTr11Label">
-           <property name="text">
-            <string>TR11 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="3">
-          <widget class="QSpinBox" name="attTr11Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="4">
-          <widget class="QLabel" name="attTr12Label">
-           <property name="text">
-            <string>TR12 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="5">
-          <widget class="QSpinBox" name="attTr12Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="0">
-          <widget class="QLabel" name="attTr13Label">
-           <property name="text">
-            <string>TR13 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="1">
-          <widget class="QSpinBox" name="attTr13Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="2">
-          <widget class="QLabel" name="attTr14Label">
-           <property name="text">
-            <string>TR14 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="3">
-          <widget class="QSpinBox" name="attTr14Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="4">
-          <widget class="QLabel" name="attTr15Label">
-           <property name="text">
-            <string>TR15 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="5">
-          <widget class="QSpinBox" name="attTr15Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-         <item row="5" column="0">
-          <widget class="QLabel" name="attTr16Label">
-           <property name="text">
-            <string>TR16 code</string>
-           </property>
-          </widget>
-         </item>
-         <item row="5" column="1">
-          <widget class="QSpinBox" name="attTr16Spin">
-           <property name="maximum">
-            <number>127</number>
-           </property>
-          </widget>
-         </item>
-        </layout>
+       <item row="0" column="2">
+        <widget class="QCheckBox" name="freqCheck3">
+         <property name="text">
+          <string>3: 9.20 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QCheckBox" name="freqCheck4">
+         <property name="text">
+          <string>4: 9.30 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QCheckBox" name="freqCheck2">
+         <property name="text">
+          <string>2: 9.10 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QCheckBox" name="freqCheck10">
+         <property name="text">
+          <string>10: 9.90 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QCheckBox" name="freqCheck8">
+         <property name="text">
+          <string>8: 9.70 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QCheckBox" name="freqCheck7">
+         <property name="text">
+          <string>7: 9.60 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="0">
+        <widget class="QCheckBox" name="freqCheck1">
+         <property name="text">
+          <string>1: 9.00 GHz</string>
+         </property>
+        </widget>
        </item>
       </layout>
      </widget>
@@ -1427,7 +1114,7 @@
            <rect>
             <x>0</x>
             <y>0</y>
-            <width>423</width>
+            <width>416</width>
             <height>334</height>
            </rect>
           </property>
@@ -2030,6 +1717,306 @@
       </layout>
      </widget>
     </item>
+    <item row="1" column="1">
+     <widget class="QGroupBox" name="txPhaseGroupBox">
+      <property name="title">
+       <string>TX Phase (03H)</string>
+      </property>
+      <layout class="QVBoxLayout" name="txPhaseVBox">
+       <item>
+        <layout class="QHBoxLayout" name="txPhaseTopRow">
+         <item>
+          <widget class="QLabel" name="txChannelLabel">
+           <property name="text">
+            <string>Channel (D112~D114)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="txChannelCombo">
+           <item>
+            <property name="text">
+             <string>0 - All</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>1</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>2</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>3</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>4</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <spacer name="txPhaseTopSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sendTxPhaseButton">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Send TX Phase</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QGridLayout" name="txPhaseGrid">
+         <item row="0" column="0">
+          <widget class="QLabel" name="txTr1Label">
+           <property name="text">
+            <string>TR1 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QSpinBox" name="txTr1Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="txTr2Label">
+           <property name="text">
+            <string>TR2 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="3">
+          <widget class="QSpinBox" name="txTr2Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="4">
+          <widget class="QLabel" name="txTr3Label">
+           <property name="text">
+            <string>TR3 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="5">
+          <widget class="QSpinBox" name="txTr3Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="txTr4Label">
+           <property name="text">
+            <string>TR4 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="txTr4Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QLabel" name="txTr5Label">
+           <property name="text">
+            <string>TR5 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="3">
+          <widget class="QSpinBox" name="txTr5Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="4">
+          <widget class="QLabel" name="txTr6Label">
+           <property name="text">
+            <string>TR6 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="5">
+          <widget class="QSpinBox" name="txTr6Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="txTr7Label">
+           <property name="text">
+            <string>TR7 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QSpinBox" name="txTr7Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="QLabel" name="txTr8Label">
+           <property name="text">
+            <string>TR8 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="3">
+          <widget class="QSpinBox" name="txTr8Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="4">
+          <widget class="QLabel" name="txTr9Label">
+           <property name="text">
+            <string>TR9 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="5">
+          <widget class="QSpinBox" name="txTr9Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="txTr10Label">
+           <property name="text">
+            <string>TR10 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QSpinBox" name="txTr10Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="QLabel" name="txTr11Label">
+           <property name="text">
+            <string>TR11 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="3">
+          <widget class="QSpinBox" name="txTr11Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="4">
+          <widget class="QLabel" name="txTr12Label">
+           <property name="text">
+            <string>TR12 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="5">
+          <widget class="QSpinBox" name="txTr12Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="txTr13Label">
+           <property name="text">
+            <string>TR13 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QSpinBox" name="txTr13Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="2">
+          <widget class="QLabel" name="txTr14Label">
+           <property name="text">
+            <string>TR14 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="3">
+          <widget class="QSpinBox" name="txTr14Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="4">
+          <widget class="QLabel" name="txTr15Label">
+           <property name="text">
+            <string>TR15 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="5">
+          <widget class="QSpinBox" name="txTr15Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="txTr16Label">
+           <property name="text">
+            <string>TR16 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QSpinBox" name="txTr16Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
    </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">
@@ -2037,7 +2024,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>949</width>
+     <width>934</width>
      <height>23</height>
     </rect>
    </property>
