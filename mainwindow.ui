@@ -1,0 +1,2049 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>949</width>
+    <height>815</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Subarray Debug Tool V001</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QGridLayout" name="gridLayout">
+    <item row="0" column="0">
+     <widget class="QGroupBox" name="freqGroupBox">
+      <property name="title">
+       <string>Work Frequency (01H)</string>
+      </property>
+      <layout class="QGridLayout" name="freqGridLayout">
+       <item row="3" column="2">
+        <widget class="QPushButton" name="sendButton">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>Send  Frequencies</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QCheckBox" name="freqCheck11">
+         <property name="text">
+          <string>11: 10.00 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="QCheckBox" name="freqCheck9">
+         <property name="text">
+          <string>9: 9.80 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QCheckBox" name="freqCheck5">
+         <property name="text">
+          <string>5: 9.40 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QCheckBox" name="freqCheck6">
+         <property name="text">
+          <string>6: 9.50 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QCheckBox" name="freqCheck3">
+         <property name="text">
+          <string>3: 9.20 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QCheckBox" name="freqCheck4">
+         <property name="text">
+          <string>4: 9.30 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QCheckBox" name="freqCheck2">
+         <property name="text">
+          <string>2: 9.10 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QCheckBox" name="freqCheck10">
+         <property name="text">
+          <string>10: 9.90 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QCheckBox" name="freqCheck8">
+         <property name="text">
+          <string>8: 9.70 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QCheckBox" name="freqCheck7">
+         <property name="text">
+          <string>7: 9.60 GHz</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="0">
+        <widget class="QCheckBox" name="freqCheck1">
+         <property name="text">
+          <string>1: 9.00 GHz</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="11" column="0">
+     <spacer name="verticalSpacer">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item row="7" column="1">
+     <widget class="QGroupBox" name="selfTestStatusGroupBox">
+      <property name="title">
+       <string>TR Status (08H)</string>
+      </property>
+      <layout class="QGridLayout" name="selfTestStatusGrid">
+       <item row="0" column="0">
+        <widget class="QLabel" name="trStatus1Label">
+         <property name="text">
+          <string>TR1: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLabel" name="trStatus2Label">
+         <property name="text">
+          <string>TR2: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QLabel" name="trStatus3Label">
+         <property name="text">
+          <string>TR3: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <widget class="QLabel" name="trStatus4Label">
+         <property name="text">
+          <string>TR4: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="trStatus5Label">
+         <property name="text">
+          <string>TR5: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLabel" name="trStatus6Label">
+         <property name="text">
+          <string>TR6: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QLabel" name="trStatus7Label">
+         <property name="text">
+          <string>TR7: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="3">
+        <widget class="QLabel" name="trStatus8Label">
+         <property name="text">
+          <string>TR8: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="trStatus9Label">
+         <property name="text">
+          <string>TR9: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLabel" name="trStatus10Label">
+         <property name="text">
+          <string>TR10: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="QLabel" name="trStatus11Label">
+         <property name="text">
+          <string>TR11: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="3">
+        <widget class="QLabel" name="trStatus12Label">
+         <property name="text">
+          <string>TR12: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="trStatus13Label">
+         <property name="text">
+          <string>TR13: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLabel" name="trStatus14Label">
+         <property name="text">
+          <string>TR14: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="2">
+        <widget class="QLabel" name="trStatus15Label">
+         <property name="text">
+          <string>TR15: --</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="3">
+        <widget class="QLabel" name="trStatus16Label">
+         <property name="text">
+          <string>TR16: --</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="7" column="0">
+     <widget class="QGroupBox" name="selfTestGroupBox">
+      <property name="title">
+       <string>Self Test (07H)</string>
+      </property>
+      <layout class="QVBoxLayout" name="selfTestVBox">
+       <item>
+        <widget class="QCheckBox" name="selfTestEnableCheck">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>Enable self-test query (send every 1s)</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="8" column="0" colspan="2">
+     <widget class="QGroupBox" name="serialConfigGroupBox">
+      <property name="title">
+       <string>Serial Port Config</string>
+      </property>
+      <layout class="QHBoxLayout" name="serialConfigHBox">
+       <item>
+        <widget class="QLabel" name="portLabel">
+         <property name="text">
+          <string>Port:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="portCombo">
+         <property name="currentIndex">
+          <number>2</number>
+         </property>
+         <item>
+          <property name="text">
+           <string>COM1</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>COM2</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>COM3</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>COM4</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>COM5</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>COM6</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>COM7</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>COM8</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>COM9</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>COM10</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="baudRateLabel">
+         <property name="text">
+          <string>Baud Rate:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="baudRateCombo">
+         <property name="currentIndex">
+          <number>9</number>
+         </property>
+         <item>
+          <property name="text">
+           <string>9600</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>19200</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>38400</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>57600</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>115200</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>230400</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>460800</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>921600</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>1000000</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>2000000</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="bindButton">
+         <property name="text">
+          <string>Bind</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="bindStatusLabel">
+         <property name="text">
+          <string>Not Bound</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="serialConfigSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="1" column="0">
+     <widget class="QGroupBox" name="rxPhaseGroupBox">
+      <property name="title">
+       <string>RX Phase (02H)</string>
+      </property>
+      <layout class="QVBoxLayout" name="rxPhaseVBox">
+       <item>
+        <layout class="QHBoxLayout" name="rxPhaseTopRow">
+         <item>
+          <widget class="QLabel" name="rxChannelLabel">
+           <property name="text">
+            <string>Channel (D112~D114)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="rxChannelCombo">
+           <item>
+            <property name="text">
+             <string>0 - All</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>1</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>2</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>3</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>4</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <spacer name="rxPhaseTopSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sendRxPhaseButton">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Send RX Phase</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QGridLayout" name="rxPhaseGrid">
+         <item row="0" column="0">
+          <widget class="QLabel" name="rxTr1Label">
+           <property name="text">
+            <string>TR1 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QSpinBox" name="rxTr1Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="rxTr2Label">
+           <property name="text">
+            <string>TR2 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="3">
+          <widget class="QSpinBox" name="rxTr2Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="4">
+          <widget class="QLabel" name="rxTr3Label">
+           <property name="text">
+            <string>TR3 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="5">
+          <widget class="QSpinBox" name="rxTr3Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="rxTr4Label">
+           <property name="text">
+            <string>TR4 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="rxTr4Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QLabel" name="rxTr5Label">
+           <property name="text">
+            <string>TR5 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="3">
+          <widget class="QSpinBox" name="rxTr5Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="4">
+          <widget class="QLabel" name="rxTr6Label">
+           <property name="text">
+            <string>TR6 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="5">
+          <widget class="QSpinBox" name="rxTr6Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="rxTr7Label">
+           <property name="text">
+            <string>TR7 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QSpinBox" name="rxTr7Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="QLabel" name="rxTr8Label">
+           <property name="text">
+            <string>TR8 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="3">
+          <widget class="QSpinBox" name="rxTr8Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="4">
+          <widget class="QLabel" name="rxTr9Label">
+           <property name="text">
+            <string>TR9 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="5">
+          <widget class="QSpinBox" name="rxTr9Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="rxTr10Label">
+           <property name="text">
+            <string>TR10 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QSpinBox" name="rxTr10Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="QLabel" name="rxTr11Label">
+           <property name="text">
+            <string>TR11 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="3">
+          <widget class="QSpinBox" name="rxTr11Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="4">
+          <widget class="QLabel" name="rxTr12Label">
+           <property name="text">
+            <string>TR12 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="5">
+          <widget class="QSpinBox" name="rxTr12Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="rxTr13Label">
+           <property name="text">
+            <string>TR13 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QSpinBox" name="rxTr13Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="2">
+          <widget class="QLabel" name="rxTr14Label">
+           <property name="text">
+            <string>TR14 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="3">
+          <widget class="QSpinBox" name="rxTr14Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="4">
+          <widget class="QLabel" name="rxTr15Label">
+           <property name="text">
+            <string>TR15 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="5">
+          <widget class="QSpinBox" name="rxTr15Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="rxTr16Label">
+           <property name="text">
+            <string>TR16 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QSpinBox" name="rxTr16Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="10" column="0" colspan="2">
+     <widget class="QLabel" name="statusLabel">
+      <property name="text">
+       <string>status</string>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+    <item row="0" column="1">
+     <widget class="QGroupBox" name="trPowerGroupBox">
+      <property name="title">
+       <string>TR Power (05H)</string>
+      </property>
+      <layout class="QVBoxLayout" name="trPowerVBox">
+       <item>
+        <layout class="QHBoxLayout" name="trPowerRow1">
+         <item>
+          <widget class="QCheckBox" name="trPowerOnCheck">
+           <property name="text">
+            <string>TR ON (D64=1)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="trPowerRow1Spacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sendTrPowerButton">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Send TR Power</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QFormLayout" name="trPowerForm">
+         <item row="0" column="0">
+          <widget class="QLabel" name="trRxCounterLabel">
+           <property name="text">
+            <string>RX counter (D0~D31)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="trRxCounterEdit">
+           <property name="text">
+            <string>1</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="trTxCounterLabel">
+           <property name="text">
+            <string>TX counter (D32~D63)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="trTxCounterEdit">
+           <property name="text">
+            <string>1</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="1" column="1">
+     <widget class="QGroupBox" name="txPhaseGroupBox">
+      <property name="title">
+       <string>TX Phase (03H)</string>
+      </property>
+      <layout class="QVBoxLayout" name="txPhaseVBox">
+       <item>
+        <layout class="QHBoxLayout" name="txPhaseTopRow">
+         <item>
+          <widget class="QLabel" name="txChannelLabel">
+           <property name="text">
+            <string>Channel (D112~D114)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="txChannelCombo">
+           <item>
+            <property name="text">
+             <string>0 - All</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>1</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>2</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>3</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>4</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <spacer name="txPhaseTopSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sendTxPhaseButton">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Send TX Phase</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QGridLayout" name="txPhaseGrid">
+         <item row="0" column="0">
+          <widget class="QLabel" name="txTr1Label">
+           <property name="text">
+            <string>TR1 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QSpinBox" name="txTr1Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="txTr2Label">
+           <property name="text">
+            <string>TR2 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="3">
+          <widget class="QSpinBox" name="txTr2Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="4">
+          <widget class="QLabel" name="txTr3Label">
+           <property name="text">
+            <string>TR3 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="5">
+          <widget class="QSpinBox" name="txTr3Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="txTr4Label">
+           <property name="text">
+            <string>TR4 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="txTr4Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QLabel" name="txTr5Label">
+           <property name="text">
+            <string>TR5 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="3">
+          <widget class="QSpinBox" name="txTr5Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="4">
+          <widget class="QLabel" name="txTr6Label">
+           <property name="text">
+            <string>TR6 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="5">
+          <widget class="QSpinBox" name="txTr6Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="txTr7Label">
+           <property name="text">
+            <string>TR7 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QSpinBox" name="txTr7Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="QLabel" name="txTr8Label">
+           <property name="text">
+            <string>TR8 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="3">
+          <widget class="QSpinBox" name="txTr8Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="4">
+          <widget class="QLabel" name="txTr9Label">
+           <property name="text">
+            <string>TR9 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="5">
+          <widget class="QSpinBox" name="txTr9Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="txTr10Label">
+           <property name="text">
+            <string>TR10 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QSpinBox" name="txTr10Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="QLabel" name="txTr11Label">
+           <property name="text">
+            <string>TR11 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="3">
+          <widget class="QSpinBox" name="txTr11Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="4">
+          <widget class="QLabel" name="txTr12Label">
+           <property name="text">
+            <string>TR12 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="5">
+          <widget class="QSpinBox" name="txTr12Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="txTr13Label">
+           <property name="text">
+            <string>TR13 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QSpinBox" name="txTr13Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="2">
+          <widget class="QLabel" name="txTr14Label">
+           <property name="text">
+            <string>TR14 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="3">
+          <widget class="QSpinBox" name="txTr14Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="4">
+          <widget class="QLabel" name="txTr15Label">
+           <property name="text">
+            <string>TR15 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="5">
+          <widget class="QSpinBox" name="txTr15Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="txTr16Label">
+           <property name="text">
+            <string>TR16 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QSpinBox" name="txTr16Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="2" column="0">
+     <widget class="QGroupBox" name="attGroupBox">
+      <property name="title">
+       <string>Attenuation (04H)</string>
+      </property>
+      <layout class="QVBoxLayout" name="attVBox">
+       <item>
+        <layout class="QHBoxLayout" name="attTopRow">
+         <item>
+          <spacer name="attTopSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sendAttenuationButton">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Send Attenuation</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QGridLayout" name="attGrid">
+         <item row="0" column="0">
+          <widget class="QLabel" name="attTr1Label">
+           <property name="text">
+            <string>TR1 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QSpinBox" name="attTr1Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="attTr2Label">
+           <property name="text">
+            <string>TR2 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="3">
+          <widget class="QSpinBox" name="attTr2Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="4">
+          <widget class="QLabel" name="attTr3Label">
+           <property name="text">
+            <string>TR3 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="5">
+          <widget class="QSpinBox" name="attTr3Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="attTr4Label">
+           <property name="text">
+            <string>TR4 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="attTr4Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QLabel" name="attTr5Label">
+           <property name="text">
+            <string>TR5 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="3">
+          <widget class="QSpinBox" name="attTr5Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="4">
+          <widget class="QLabel" name="attTr6Label">
+           <property name="text">
+            <string>TR6 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="5">
+          <widget class="QSpinBox" name="attTr6Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="attTr7Label">
+           <property name="text">
+            <string>TR7 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QSpinBox" name="attTr7Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="QLabel" name="attTr8Label">
+           <property name="text">
+            <string>TR8 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="3">
+          <widget class="QSpinBox" name="attTr8Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="4">
+          <widget class="QLabel" name="attTr9Label">
+           <property name="text">
+            <string>TR9 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="5">
+          <widget class="QSpinBox" name="attTr9Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="attTr10Label">
+           <property name="text">
+            <string>TR10 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QSpinBox" name="attTr10Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="QLabel" name="attTr11Label">
+           <property name="text">
+            <string>TR11 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="3">
+          <widget class="QSpinBox" name="attTr11Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="4">
+          <widget class="QLabel" name="attTr12Label">
+           <property name="text">
+            <string>TR12 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="5">
+          <widget class="QSpinBox" name="attTr12Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="attTr13Label">
+           <property name="text">
+            <string>TR13 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QSpinBox" name="attTr13Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="2">
+          <widget class="QLabel" name="attTr14Label">
+           <property name="text">
+            <string>TR14 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="3">
+          <widget class="QSpinBox" name="attTr14Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="4">
+          <widget class="QLabel" name="attTr15Label">
+           <property name="text">
+            <string>TR15 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="5">
+          <widget class="QSpinBox" name="attTr15Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="attTr16Label">
+           <property name="text">
+            <string>TR16 code</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QSpinBox" name="attTr16Spin">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="2" column="1">
+     <widget class="QGroupBox" name="trSwitchGroupBox">
+      <property name="title">
+       <string>RX/TX Switch (06H)</string>
+      </property>
+      <layout class="QVBoxLayout" name="trSwitchVBox">
+       <item>
+        <layout class="QHBoxLayout" name="trSwitchTopRow">
+         <item>
+          <widget class="QLabel" name="trSwitchHintLabel">
+           <property name="text">
+            <string>Even bits=RX, Odd bits=TX; 0=Normal, 1=Load</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="trSwitchTopSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sendTrSwitchButton">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Send 06H</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QScrollArea" name="trSwitchScrollArea">
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="trSwitchScrollContents">
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>423</width>
+            <height>334</height>
+           </rect>
+          </property>
+          <layout class="QGridLayout" name="trSwitchGrid">
+           <item row="0" column="0">
+            <widget class="QLabel" name="trSwitchHeaderTrLabel">
+             <property name="text">
+              <string>TR</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLabel" name="trSwitchHeaderCh1RxLabel">
+             <property name="text">
+              <string>Ch1 RX</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="trSwitchHeaderCh1TxLabel">
+             <property name="text">
+              <string>Ch1 TX</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QLabel" name="trSwitchHeaderCh2RxLabel">
+             <property name="text">
+              <string>Ch2 RX</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="4">
+            <widget class="QLabel" name="trSwitchHeaderCh2TxLabel">
+             <property name="text">
+              <string>Ch2 TX</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="5">
+            <widget class="QLabel" name="trSwitchHeaderCh3RxLabel">
+             <property name="text">
+              <string>Ch3 RX</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="6">
+            <widget class="QLabel" name="trSwitchHeaderCh3TxLabel">
+             <property name="text">
+              <string>Ch3 TX</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="7">
+            <widget class="QLabel" name="trSwitchHeaderCh4RxLabel">
+             <property name="text">
+              <string>Ch4 RX</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="8">
+            <widget class="QLabel" name="trSwitchHeaderCh4TxLabel">
+             <property name="text">
+              <string>Ch4 TX</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="trSwitchTr1Label">
+             <property name="text">
+              <string>TR1</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QCheckBox" name="trSwitchTr1Rx1Check">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2">
+            <widget class="QCheckBox" name="trSwitchTr1Tx1Check">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="3">
+            <widget class="QCheckBox" name="trSwitchTr1Rx2Check">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="4">
+            <widget class="QCheckBox" name="trSwitchTr1Tx2Check">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="5">
+            <widget class="QCheckBox" name="trSwitchTr1Rx3Check">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="6">
+            <widget class="QCheckBox" name="trSwitchTr1Tx3Check">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="7">
+            <widget class="QCheckBox" name="trSwitchTr1Rx4Check">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="8">
+            <widget class="QCheckBox" name="trSwitchTr1Tx4Check">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="trSwitchTr2Label">
+             <property name="text">
+              <string>TR2</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QCheckBox" name="trSwitchTr2Rx1Check"/>
+           </item>
+           <item row="2" column="2">
+            <widget class="QCheckBox" name="trSwitchTr2Tx1Check"/>
+           </item>
+           <item row="2" column="3">
+            <widget class="QCheckBox" name="trSwitchTr2Rx2Check"/>
+           </item>
+           <item row="2" column="4">
+            <widget class="QCheckBox" name="trSwitchTr2Tx2Check"/>
+           </item>
+           <item row="2" column="5">
+            <widget class="QCheckBox" name="trSwitchTr2Rx3Check"/>
+           </item>
+           <item row="2" column="6">
+            <widget class="QCheckBox" name="trSwitchTr2Tx3Check"/>
+           </item>
+           <item row="2" column="7">
+            <widget class="QCheckBox" name="trSwitchTr2Rx4Check"/>
+           </item>
+           <item row="2" column="8">
+            <widget class="QCheckBox" name="trSwitchTr2Tx4Check"/>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="trSwitchTr3Label">
+             <property name="text">
+              <string>TR3</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QCheckBox" name="trSwitchTr3Rx1Check"/>
+           </item>
+           <item row="3" column="2">
+            <widget class="QCheckBox" name="trSwitchTr3Tx1Check"/>
+           </item>
+           <item row="3" column="3">
+            <widget class="QCheckBox" name="trSwitchTr3Rx2Check"/>
+           </item>
+           <item row="3" column="4">
+            <widget class="QCheckBox" name="trSwitchTr3Tx2Check"/>
+           </item>
+           <item row="3" column="5">
+            <widget class="QCheckBox" name="trSwitchTr3Rx3Check"/>
+           </item>
+           <item row="3" column="6">
+            <widget class="QCheckBox" name="trSwitchTr3Tx3Check"/>
+           </item>
+           <item row="3" column="7">
+            <widget class="QCheckBox" name="trSwitchTr3Rx4Check"/>
+           </item>
+           <item row="3" column="8">
+            <widget class="QCheckBox" name="trSwitchTr3Tx4Check"/>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="trSwitchTr4Label">
+             <property name="text">
+              <string>TR4</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QCheckBox" name="trSwitchTr4Rx1Check"/>
+           </item>
+           <item row="4" column="2">
+            <widget class="QCheckBox" name="trSwitchTr4Tx1Check"/>
+           </item>
+           <item row="4" column="3">
+            <widget class="QCheckBox" name="trSwitchTr4Rx2Check"/>
+           </item>
+           <item row="4" column="4">
+            <widget class="QCheckBox" name="trSwitchTr4Tx2Check"/>
+           </item>
+           <item row="4" column="5">
+            <widget class="QCheckBox" name="trSwitchTr4Rx3Check"/>
+           </item>
+           <item row="4" column="6">
+            <widget class="QCheckBox" name="trSwitchTr4Tx3Check"/>
+           </item>
+           <item row="4" column="7">
+            <widget class="QCheckBox" name="trSwitchTr4Rx4Check"/>
+           </item>
+           <item row="4" column="8">
+            <widget class="QCheckBox" name="trSwitchTr4Tx4Check"/>
+           </item>
+           <item row="5" column="0">
+            <widget class="QLabel" name="trSwitchTr5Label">
+             <property name="text">
+              <string>TR5</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <widget class="QCheckBox" name="trSwitchTr5Rx1Check"/>
+           </item>
+           <item row="5" column="2">
+            <widget class="QCheckBox" name="trSwitchTr5Tx1Check"/>
+           </item>
+           <item row="5" column="3">
+            <widget class="QCheckBox" name="trSwitchTr5Rx2Check"/>
+           </item>
+           <item row="5" column="4">
+            <widget class="QCheckBox" name="trSwitchTr5Tx2Check"/>
+           </item>
+           <item row="5" column="5">
+            <widget class="QCheckBox" name="trSwitchTr5Rx3Check"/>
+           </item>
+           <item row="5" column="6">
+            <widget class="QCheckBox" name="trSwitchTr5Tx3Check"/>
+           </item>
+           <item row="5" column="7">
+            <widget class="QCheckBox" name="trSwitchTr5Rx4Check"/>
+           </item>
+           <item row="5" column="8">
+            <widget class="QCheckBox" name="trSwitchTr5Tx4Check"/>
+           </item>
+           <item row="6" column="0">
+            <widget class="QLabel" name="trSwitchTr6Label">
+             <property name="text">
+              <string>TR6</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="1">
+            <widget class="QCheckBox" name="trSwitchTr6Rx1Check"/>
+           </item>
+           <item row="6" column="2">
+            <widget class="QCheckBox" name="trSwitchTr6Tx1Check"/>
+           </item>
+           <item row="6" column="3">
+            <widget class="QCheckBox" name="trSwitchTr6Rx2Check"/>
+           </item>
+           <item row="6" column="4">
+            <widget class="QCheckBox" name="trSwitchTr6Tx2Check"/>
+           </item>
+           <item row="6" column="5">
+            <widget class="QCheckBox" name="trSwitchTr6Rx3Check"/>
+           </item>
+           <item row="6" column="6">
+            <widget class="QCheckBox" name="trSwitchTr6Tx3Check"/>
+           </item>
+           <item row="6" column="7">
+            <widget class="QCheckBox" name="trSwitchTr6Rx4Check"/>
+           </item>
+           <item row="6" column="8">
+            <widget class="QCheckBox" name="trSwitchTr6Tx4Check"/>
+           </item>
+           <item row="7" column="0">
+            <widget class="QLabel" name="trSwitchTr7Label">
+             <property name="text">
+              <string>TR7</string>
+             </property>
+            </widget>
+           </item>
+           <item row="7" column="1">
+            <widget class="QCheckBox" name="trSwitchTr7Rx1Check"/>
+           </item>
+           <item row="7" column="2">
+            <widget class="QCheckBox" name="trSwitchTr7Tx1Check"/>
+           </item>
+           <item row="7" column="3">
+            <widget class="QCheckBox" name="trSwitchTr7Rx2Check"/>
+           </item>
+           <item row="7" column="4">
+            <widget class="QCheckBox" name="trSwitchTr7Tx2Check"/>
+           </item>
+           <item row="7" column="5">
+            <widget class="QCheckBox" name="trSwitchTr7Rx3Check"/>
+           </item>
+           <item row="7" column="6">
+            <widget class="QCheckBox" name="trSwitchTr7Tx3Check"/>
+           </item>
+           <item row="7" column="7">
+            <widget class="QCheckBox" name="trSwitchTr7Rx4Check"/>
+           </item>
+           <item row="7" column="8">
+            <widget class="QCheckBox" name="trSwitchTr7Tx4Check"/>
+           </item>
+           <item row="8" column="0">
+            <widget class="QLabel" name="trSwitchTr8Label">
+             <property name="text">
+              <string>TR8</string>
+             </property>
+            </widget>
+           </item>
+           <item row="8" column="1">
+            <widget class="QCheckBox" name="trSwitchTr8Rx1Check"/>
+           </item>
+           <item row="8" column="2">
+            <widget class="QCheckBox" name="trSwitchTr8Tx1Check"/>
+           </item>
+           <item row="8" column="3">
+            <widget class="QCheckBox" name="trSwitchTr8Rx2Check"/>
+           </item>
+           <item row="8" column="4">
+            <widget class="QCheckBox" name="trSwitchTr8Tx2Check"/>
+           </item>
+           <item row="8" column="5">
+            <widget class="QCheckBox" name="trSwitchTr8Rx3Check"/>
+           </item>
+           <item row="8" column="6">
+            <widget class="QCheckBox" name="trSwitchTr8Tx3Check"/>
+           </item>
+           <item row="8" column="7">
+            <widget class="QCheckBox" name="trSwitchTr8Rx4Check"/>
+           </item>
+           <item row="8" column="8">
+            <widget class="QCheckBox" name="trSwitchTr8Tx4Check"/>
+           </item>
+           <item row="9" column="0">
+            <widget class="QLabel" name="trSwitchTr9Label">
+             <property name="text">
+              <string>TR9</string>
+             </property>
+            </widget>
+           </item>
+           <item row="9" column="1">
+            <widget class="QCheckBox" name="trSwitchTr9Rx1Check"/>
+           </item>
+           <item row="9" column="2">
+            <widget class="QCheckBox" name="trSwitchTr9Tx1Check"/>
+           </item>
+           <item row="9" column="3">
+            <widget class="QCheckBox" name="trSwitchTr9Rx2Check"/>
+           </item>
+           <item row="9" column="4">
+            <widget class="QCheckBox" name="trSwitchTr9Tx2Check"/>
+           </item>
+           <item row="9" column="5">
+            <widget class="QCheckBox" name="trSwitchTr9Rx3Check"/>
+           </item>
+           <item row="9" column="6">
+            <widget class="QCheckBox" name="trSwitchTr9Tx3Check"/>
+           </item>
+           <item row="9" column="7">
+            <widget class="QCheckBox" name="trSwitchTr9Rx4Check"/>
+           </item>
+           <item row="9" column="8">
+            <widget class="QCheckBox" name="trSwitchTr9Tx4Check"/>
+           </item>
+           <item row="10" column="0">
+            <widget class="QLabel" name="trSwitchTr10Label">
+             <property name="text">
+              <string>TR10</string>
+             </property>
+            </widget>
+           </item>
+           <item row="10" column="1">
+            <widget class="QCheckBox" name="trSwitchTr10Rx1Check"/>
+           </item>
+           <item row="10" column="2">
+            <widget class="QCheckBox" name="trSwitchTr10Tx1Check"/>
+           </item>
+           <item row="10" column="3">
+            <widget class="QCheckBox" name="trSwitchTr10Rx2Check"/>
+           </item>
+           <item row="10" column="4">
+            <widget class="QCheckBox" name="trSwitchTr10Tx2Check"/>
+           </item>
+           <item row="10" column="5">
+            <widget class="QCheckBox" name="trSwitchTr10Rx3Check"/>
+           </item>
+           <item row="10" column="6">
+            <widget class="QCheckBox" name="trSwitchTr10Tx3Check"/>
+           </item>
+           <item row="10" column="7">
+            <widget class="QCheckBox" name="trSwitchTr10Rx4Check"/>
+           </item>
+           <item row="10" column="8">
+            <widget class="QCheckBox" name="trSwitchTr10Tx4Check"/>
+           </item>
+           <item row="11" column="0">
+            <widget class="QLabel" name="trSwitchTr11Label">
+             <property name="text">
+              <string>TR11</string>
+             </property>
+            </widget>
+           </item>
+           <item row="11" column="1">
+            <widget class="QCheckBox" name="trSwitchTr11Rx1Check"/>
+           </item>
+           <item row="11" column="2">
+            <widget class="QCheckBox" name="trSwitchTr11Tx1Check"/>
+           </item>
+           <item row="11" column="3">
+            <widget class="QCheckBox" name="trSwitchTr11Rx2Check"/>
+           </item>
+           <item row="11" column="4">
+            <widget class="QCheckBox" name="trSwitchTr11Tx2Check"/>
+           </item>
+           <item row="11" column="5">
+            <widget class="QCheckBox" name="trSwitchTr11Rx3Check"/>
+           </item>
+           <item row="11" column="6">
+            <widget class="QCheckBox" name="trSwitchTr11Tx3Check"/>
+           </item>
+           <item row="11" column="7">
+            <widget class="QCheckBox" name="trSwitchTr11Rx4Check"/>
+           </item>
+           <item row="11" column="8">
+            <widget class="QCheckBox" name="trSwitchTr11Tx4Check"/>
+           </item>
+           <item row="12" column="0">
+            <widget class="QLabel" name="trSwitchTr12Label">
+             <property name="text">
+              <string>TR12</string>
+             </property>
+            </widget>
+           </item>
+           <item row="12" column="1">
+            <widget class="QCheckBox" name="trSwitchTr12Rx1Check"/>
+           </item>
+           <item row="12" column="2">
+            <widget class="QCheckBox" name="trSwitchTr12Tx1Check"/>
+           </item>
+           <item row="12" column="3">
+            <widget class="QCheckBox" name="trSwitchTr12Rx2Check"/>
+           </item>
+           <item row="12" column="4">
+            <widget class="QCheckBox" name="trSwitchTr12Tx2Check"/>
+           </item>
+           <item row="12" column="5">
+            <widget class="QCheckBox" name="trSwitchTr12Rx3Check"/>
+           </item>
+           <item row="12" column="6">
+            <widget class="QCheckBox" name="trSwitchTr12Tx3Check"/>
+           </item>
+           <item row="12" column="7">
+            <widget class="QCheckBox" name="trSwitchTr12Rx4Check"/>
+           </item>
+           <item row="12" column="8">
+            <widget class="QCheckBox" name="trSwitchTr12Tx4Check"/>
+           </item>
+           <item row="13" column="0">
+            <widget class="QLabel" name="trSwitchTr13Label">
+             <property name="text">
+              <string>TR13</string>
+             </property>
+            </widget>
+           </item>
+           <item row="13" column="1">
+            <widget class="QCheckBox" name="trSwitchTr13Rx1Check"/>
+           </item>
+           <item row="13" column="2">
+            <widget class="QCheckBox" name="trSwitchTr13Tx1Check"/>
+           </item>
+           <item row="13" column="3">
+            <widget class="QCheckBox" name="trSwitchTr13Rx2Check"/>
+           </item>
+           <item row="13" column="4">
+            <widget class="QCheckBox" name="trSwitchTr13Tx2Check"/>
+           </item>
+           <item row="13" column="5">
+            <widget class="QCheckBox" name="trSwitchTr13Rx3Check"/>
+           </item>
+           <item row="13" column="6">
+            <widget class="QCheckBox" name="trSwitchTr13Tx3Check"/>
+           </item>
+           <item row="13" column="7">
+            <widget class="QCheckBox" name="trSwitchTr13Rx4Check"/>
+           </item>
+           <item row="13" column="8">
+            <widget class="QCheckBox" name="trSwitchTr13Tx4Check"/>
+           </item>
+           <item row="14" column="0">
+            <widget class="QLabel" name="trSwitchTr14Label">
+             <property name="text">
+              <string>TR14</string>
+             </property>
+            </widget>
+           </item>
+           <item row="14" column="1">
+            <widget class="QCheckBox" name="trSwitchTr14Rx1Check"/>
+           </item>
+           <item row="14" column="2">
+            <widget class="QCheckBox" name="trSwitchTr14Tx1Check"/>
+           </item>
+           <item row="14" column="3">
+            <widget class="QCheckBox" name="trSwitchTr14Rx2Check"/>
+           </item>
+           <item row="14" column="4">
+            <widget class="QCheckBox" name="trSwitchTr14Tx2Check"/>
+           </item>
+           <item row="14" column="5">
+            <widget class="QCheckBox" name="trSwitchTr14Rx3Check"/>
+           </item>
+           <item row="14" column="6">
+            <widget class="QCheckBox" name="trSwitchTr14Tx3Check"/>
+           </item>
+           <item row="14" column="7">
+            <widget class="QCheckBox" name="trSwitchTr14Rx4Check"/>
+           </item>
+           <item row="14" column="8">
+            <widget class="QCheckBox" name="trSwitchTr14Tx4Check"/>
+           </item>
+           <item row="15" column="0">
+            <widget class="QLabel" name="trSwitchTr15Label">
+             <property name="text">
+              <string>TR15</string>
+             </property>
+            </widget>
+           </item>
+           <item row="15" column="1">
+            <widget class="QCheckBox" name="trSwitchTr15Rx1Check"/>
+           </item>
+           <item row="15" column="2">
+            <widget class="QCheckBox" name="trSwitchTr15Tx1Check"/>
+           </item>
+           <item row="15" column="3">
+            <widget class="QCheckBox" name="trSwitchTr15Rx2Check"/>
+           </item>
+           <item row="15" column="4">
+            <widget class="QCheckBox" name="trSwitchTr15Tx2Check"/>
+           </item>
+           <item row="15" column="5">
+            <widget class="QCheckBox" name="trSwitchTr15Rx3Check"/>
+           </item>
+           <item row="15" column="6">
+            <widget class="QCheckBox" name="trSwitchTr15Tx3Check"/>
+           </item>
+           <item row="15" column="7">
+            <widget class="QCheckBox" name="trSwitchTr15Rx4Check"/>
+           </item>
+           <item row="15" column="8">
+            <widget class="QCheckBox" name="trSwitchTr15Tx4Check"/>
+           </item>
+           <item row="16" column="0">
+            <widget class="QLabel" name="trSwitchTr16Label">
+             <property name="text">
+              <string>TR16</string>
+             </property>
+            </widget>
+           </item>
+           <item row="16" column="1">
+            <widget class="QCheckBox" name="trSwitchTr16Rx1Check"/>
+           </item>
+           <item row="16" column="2">
+            <widget class="QCheckBox" name="trSwitchTr16Tx1Check"/>
+           </item>
+           <item row="16" column="3">
+            <widget class="QCheckBox" name="trSwitchTr16Rx2Check"/>
+           </item>
+           <item row="16" column="4">
+            <widget class="QCheckBox" name="trSwitchTr16Tx2Check"/>
+           </item>
+           <item row="16" column="5">
+            <widget class="QCheckBox" name="trSwitchTr16Rx3Check"/>
+           </item>
+           <item row="16" column="6">
+            <widget class="QCheckBox" name="trSwitchTr16Tx3Check"/>
+           </item>
+           <item row="16" column="7">
+            <widget class="QCheckBox" name="trSwitchTr16Rx4Check"/>
+           </item>
+           <item row="16" column="8">
+            <widget class="QCheckBox" name="trSwitchTr16Tx4Check"/>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>949</width>
+     <height>23</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
