@@ -43,11 +43,11 @@ LoginDialog::LoginDialog(QWidget *parent)
     logoLabel->setAlignment(Qt::AlignCenter);
     logoLabel->setFixedHeight(80);
 
-    QLabel *titleLabel = new QLabel(QStringLiteral("子阵控制系统"), card);
+    QLabel *titleLabel = new QLabel(QStringLiteral("子阵控制软件"), card);
     titleLabel->setObjectName("title");
     titleLabel->setAlignment(Qt::AlignCenter);
 
-    QLabel *subTitleLabel = new QLabel(QStringLiteral("Sub-Array Control System"), card);
+    QLabel *subTitleLabel = new QLabel(QStringLiteral("Sub-Array Control Soft"), card);
     subTitleLabel->setObjectName("subtitle");
     subTitleLabel->setAlignment(Qt::AlignCenter);
 

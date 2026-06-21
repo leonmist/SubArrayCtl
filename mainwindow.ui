@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Subarray Debug Tool V001</string>
+   <string>子阵控制软件</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout" rowstretch="1,2,2,1,1" columnstretch="1,1">
